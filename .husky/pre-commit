@@ -1,0 +1,5 @@
+npm run check
+npm run check:fix
+npm run typecheck
+npm run format
+npm run lint

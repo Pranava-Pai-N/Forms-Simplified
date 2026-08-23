@@ -3,14 +3,15 @@
   "private": true,
   "packageManager": "pnpm@9.0.0",
   "scripts": {
-    "dev": "concurrently -n api,web -c blue,magenta \"pnpm --filter sde-intern-task-api dev\" \"pnpm --filter sde-intern-task-web dev\"",
-    "build": "pnpm --filter sde-intern-task-web build",
+    "dev": "concurrently -n api,web -c blue,magenta \"pnpm --filter forms-simplified-backend dev\" \"pnpm --filter forms-simplified-frontend dev\"",
+    "build": "pnpm --filter forms-simplified-frontend build",
     "typecheck": "pnpm -r typecheck",
     "check": "biome check .",
     "check:fix": "biome check --write .",
     "format": "biome format --write .",
     "lint": "biome lint .",
-    "sweep": "sweep-js sweep"
+    "sweep": "sweep-js sweep",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.15",

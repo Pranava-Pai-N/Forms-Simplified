@@ -115,7 +115,32 @@ function PublicSurveyPage() {
     )
   }
 
-  if (notFound || !survey || !survey.isPublished) {
+  if (!survey?.isPublished) {
+    return (
+      <div className="mx-auto my-12 max-w-lg rounded-3xl border border-slate-800/80 bg-slate-900/60 p-8 text-center shadow-2xl backdrop-blur-sm sm:p-10">
+        <h2 className="text-xl font-bold tracking-tight text-white">{survey?.title}</h2>
+        <p className="mt-2 text-base font-medium text-slate-300">
+          This form is no longer accepting responses.
+        </p>
+
+        <p className="mt-3 text-sm text-slate-400">
+          If you believe this is a mistake, please reach out to the owner of the form.
+        </p>
+
+        <div className="mt-8">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-200 hover:opacity-90 hover:shadow-indigo-500/10 active:scale-95"
+            style={{ backgroundColor: primaryColor || '#6366f1' }}
+          >
+            Back to home
+          </Link>
+        </div>
+      </div>
+    )
+  }
+
+  if (notFound || !survey) {
     return (
       <div className="rounded-3xl border border-slate-800 bg-slate-900/90 p-10 text-center text-slate-300">
         <p className="text-xl font-semibold text-white">Survey not found</p>
