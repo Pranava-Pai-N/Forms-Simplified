@@ -3,7 +3,7 @@ import { z } from 'zod'
 export const questionSchema = z.object({
   id: z.string().optional().describe('Id associated with the question'),
   text: z.string().describe('Please enter question contents'),
-  type: z.enum(['short_text', 'multiple_choice', 'rating']).describe('Question types'),
+  type: z.enum(['short_text', 'multiple_choice', 'rating', 'file']).describe('Question types'),
   isRequired: z.boolean().describe('Required or not').default(false),
   order: z.number().optional(),
   options: z.array(z.string()).describe('Option for the multiple choice questions').optional(),

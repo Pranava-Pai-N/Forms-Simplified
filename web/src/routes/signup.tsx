@@ -32,7 +32,7 @@ function SignupPage() {
       }
 
       await signup({ name, email, password })
-      toast.success('Please login with the credentials ...')
+      toast.success('Please login with the credentials!')
       navigate({ to: '/login' })
     } catch (error: unknown) {
       if (error instanceof Error) {

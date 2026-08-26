@@ -87,7 +87,7 @@ function DashboardPage() {
                 navigator.clipboard.writeText(
                   `${import.meta.env.VITE_FRONTEND_URL}/public/${survey.shortId}`,
                 )
-                toast.success('Copied to clipboard successfully ...')
+                toast.success('Copied to clipboard successfully!')
               }}
             >
               Copy public link

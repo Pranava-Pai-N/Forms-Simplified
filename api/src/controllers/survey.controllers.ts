@@ -160,11 +160,20 @@ const getUserSurveys = async (content: Context<AppEnv>) => {
       },
     })
 
+    if (userSurveys?.createdSurveys.length === 0) {
+      return content.json({
+        success: true,
+        message: "Please create a survey with the required details"
+      },
+        200
+      )
+    }
+
     return content.json(
       {
         success: true,
         message: 'All surveys created by user retrieved successfully',
-        surveys: userSurveys?.createdSurveys ?? [],
+        surveys: userSurveys?.createdSurveys,
       },
       200,
     )

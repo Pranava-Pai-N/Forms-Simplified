@@ -29,7 +29,7 @@ function LoginPage() {
       }
 
       await login({ email, password })
-      toast.success('Logged in successfully')
+      toast.success('Logged in successfully!')
     } catch (error: unknown) {
       if (error instanceof Error) {
         toast.error(error.message)
