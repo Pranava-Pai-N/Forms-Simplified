@@ -288,10 +288,11 @@ function SurveyResponsesPage() {
             </Link>
             <button
               type="button"
+              disabled={responsesCount === 0}
               onClick={() => {
                 setExportFile(true)
               }}
-              className="flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500"
+              className="flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:bg-gray-400 disabled:hover:bg-gray-400 disabled:cursor-not-allowed"
             >
               <Download className="w-4 h-4" />
               <span>Export to Excel</span>
